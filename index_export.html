@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creativa con Amor 🎀</title>
+<style>
+  /* ===================================================
+     ESTILOS PÚBLICOS — se conservan en la copia exportada
+     =================================================== */
+  :root{
+    --rosa: #e07a9b;
+    --rosa-oscuro: #c14e73;
+    --mostaza: #f4c95d;
+    --salvia: #7ba88c;
+    --texto: #4a3c39;
+    --fondo: #fdf6f0;
+    --papel: #ffffff;
+    --sombra: 0 6px 18px rgba(74,60,57,0.10);
+    --radio: 18px;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--fondo);
+    background-image:
+      radial-gradient(circle at 10% 8%, rgba(224,122,155,0.08) 0, transparent 40%),
+      radial-gradient(circle at 90% 90%, rgba(244,201,93,0.10) 0, transparent 40%);
+    color: var(--texto);
+    font-family: "Segoe UI", Verdana, system-ui, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .contenedor{
+    max-width: 640px;
+    margin:0 auto;
+    padding: 0 18px 60px;
+  }
+
+  /* --- Cabecera --- */
+  .cabecera{
+    text-align:center;
+    padding: 46px 18px 34px;
+    position:relative;
+  }
+  .cabecera::after{
+    content:"";
+    display:block;
+    width:70px; height:6px;
+    margin: 22px auto 0;
+    background: repeating-linear-gradient(90deg, var(--mostaza) 0 10px, transparent 10px 16px);
+    border-radius: 6px;
+  }
+  .cabecera .emoji{
+    font-size: 3.2rem;
+    display:inline-block;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+  }
+  .cabecera h1{
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.1rem;
+    margin: 10px 0 6px;
+    letter-spacing: 0.5px;
+    color: var(--rosa-oscuro);
+  }
+  .cabecera .eslogan{
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--texto);
+    opacity:0.85;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* --- Sobre el negocio --- */
+  .sobre{
+    background: var(--papel);
+    border-radius: var(--radio);
+    padding: 22px 20px;
+    box-shadow: var(--sombra);
+    text-align:center;
+    margin: 10px 0 34px;
+    border: 1px dashed rgba(224,122,155,0.35);
+  }
+  .sobre p{ margin:0; font-size:0.98rem; }
+
+  /* --- Catálogo --- */
+  .titulo-seccion{
+    font-family: Georgia, serif;
+    font-size: 1.3rem;
+    color: var(--rosa-oscuro);
+    text-align:center;
+    margin: 0 0 18px;
+    position:relative;
+  }
+  .grid-productos{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 560px){
+    .grid-productos{ grid-template-columns: 1fr 1fr; }
+  }
+
+  .tarjeta{
+    background: var(--papel);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow:hidden;
+    position:relative;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    border: 1px solid rgba(74,60,57,0.06);
+  }
+  .tarjeta:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(74,60,57,0.16);
+  }
+  .tarjeta .cinta{
+    position:absolute; top:12px; left:-8px;
+    background: var(--mostaza);
+    color: var(--texto);
+    font-size:0.68rem;
+    font-weight:bold;
+    padding: 3px 12px;
+    transform: rotate(-8deg);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tarjeta .imagen-producto{
+    height: 120px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 3.4rem;
+    background: linear-gradient(135deg, rgba(224,122,155,0.12), rgba(244,201,93,0.14));
+  }
+  .tarjeta .imagen-producto img{
+    height:100%; width:100%; object-fit:cover;
+  }
+  .info-producto{ padding: 16px 18px 18px; }
+  .info-producto h3{
+    margin:0 0 4px;
+    font-size: 1.08rem;
+    color: var(--texto);
+  }
+  .info-producto .precio{
+    color: var(--rosa-oscuro);
+    font-weight:700;
+    font-size: 1rem;
+    margin: 0 0 8px;
+  }
+  .info-producto .descripcion{
+    font-size: 0.88rem;
+    opacity:0.85;
+    margin: 0 0 14px;
+    min-height: 34px;
+  }
+
+  .btn{
+    display:inline-block;
+    border:none;
+    border-radius: 30px;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor:pointer;
+    text-align:center;
+    transition: transform 0.12s ease, opacity 0.12s ease;
+    width:100%;
+  }
+  .btn:active{ transform: scale(0.97); }
+  .btn-whatsapp{
+    background: #25D366;
+    color:#fff;
+  }
+  .btn-rosa{ background: var(--rosa); color:#fff; }
+  .btn-mostaza{ background: var(--mostaza); color: var(--texto); }
+  .btn-contorno{
+    background: transparent;
+    border: 2px solid var(--rosa);
+    color: var(--rosa-oscuro);
+  }
+  .btn-pequeno{ padding: 8px 14px; font-size: 0.82rem; width:auto; }
+
+  /* --- Contacto --- */
+  .contacto{
+    text-align:center;
+    margin-top: 40px;
+  }
+  .contacto .botones-contacto{
+    display:flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    margin: 18px auto 0;
+  }
+
+  /* --- Pie --- */
+  .pie{
+    text-align:center;
+    padding: 30px 18px 10px;
+    font-size: 0.8rem;
+    opacity:0.6;
+  }
+
+  /* --- vacío --- */
+  .vacio{
+    text-align:center;
+    padding: 30px;
+    opacity:0.7;
+    font-style: italic;
+  }
+</style>
+<style>
+  :root{
+    --rosa: #e07a9b;
+    --mostaza: #f4c95d;
+    --texto: #4a3c39;
+    --fondo: #fdf6f0;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+    <div class="contenedor">
+      <header class="cabecera">
+        <span class="emoji">🎀</span>
+        <h1>Creativa con Amor</h1>
+        <p class="eslogan">Papelería y detalles hechos con cariño, para regalar momentos únicos</p>
+      </header>
+
+      <section class="sobre">
+        <p>Manualidades, papelería creativa, diseño de logotipos, estampados y lazos personalizados para tus proyectos y celebraciones.</p>
+      </section>
+
+      <section>
+        <h2 class="titulo-seccion">Nuestro catálogo</h2>
+        <div class="grid-productos">
+      <div class="tarjeta">
+        <span class="cinta">Papelería</span>
+        <div class="imagen-producto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lndlj5x9wix88c" alt="Papelería Creativa"></div>
+        <div class="info-producto">
+          <h3>Papelería Creativa</h3>
+          <p class="precio">Desde $15.000</p>
+          <p class="descripcion">Tarjetas, invitaciones, recordatorios y detalles de papel diseñados a mano para cada ocasión especial.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Papeler%C3%ADa%20Creativa" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        </div>
+      </div>
+    
+      <div class="tarjeta">
+        <span class="cinta">Estampados</span>
+        <div class="imagen-producto"><img src="https://www.dpcservizi.it/wp-content/uploads/2022/03/dtf_pizza_5.png" alt="Estampados"></div>
+        <div class="info-producto">
+          <h3>Estampados</h3>
+          <p class="precio">Desde $20.000</p>
+          <p class="descripcion">Estampados personalizados en camisetas, tazas y más, con el diseño que tú quieras.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Estampados" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        </div>
+      </div>
+    
+      <div class="tarjeta">
+        <span class="cinta">Lazos</span>
+        <div class="imagen-producto"><img src="https://i.ytimg.com/vi/LA-GpNiweis/maxresdefault.jpg" alt="Lazos"></div>
+        <div class="info-producto">
+          <h3>Lazos</h3>
+          <p class="precio">Desde $5.000</p>
+          <p class="descripcion">Lazos y moños decorativos para regalos, cabello y detalles únicos.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Lazos" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        </div>
+      </div>
+    
+      <div class="tarjeta">
+        <span class="cinta">Laminado</span>
+        <div class="imagen-producto"><img src="https://m.media-amazon.com/images/I/71sS+86GOKL._AC_.jpg" alt="Laminado"></div>
+        <div class="info-producto">
+          <h3>Laminado</h3>
+          <p class="precio">Desde $3.000</p>
+          <p class="descripcion">Laminado y plastificado de documentos, fotos y trabajos para protegerlos por más tiempo.</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Laminado" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        </div>
+      </div>
+    
+      <div class="tarjeta">
+        <span class="cinta">Stickers</span>
+        <div class="imagen-producto"><img src="https://i.pinimg.com/originals/b7/80/80/b78080100c36001a0106ccb5b7a6238b.jpg" alt="Stickers"></div>
+        <div class="info-producto">
+          <h3>Stickers</h3>
+          <p class="precio">4000</p>
+          <p class="descripcion">Logos Para tu negocios , productos  de tu preferencias personalizados</p>
+          <a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Quiero%20pedir%3A%20Stickers" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+      </section>
+
+      <section class="contacto">
+        <h2 class="titulo-seccion">Contáctanos</h2>
+        <p>📍 Santa Marta</p>
+        <div class="botones-contacto"><a class="btn btn-whatsapp" href="https://wa.me/573024186929?text=%C2%A1Hola!%20Vi%20tu%20p%C3%A1gina%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n." target="_blank" rel="noopener">💬 Escríbenos por WhatsApp</a><a class="btn btn-rosa" href="https://instagram.com/creativa.conamor6" target="_blank" rel="noopener">📸 Síguenos en Instagram</a></div>
+      </section>
+
+      <footer class="pie">
+        <p>Creativa con Amor · hecho con 💛</p>
+      </footer>
+    </div>
+  </div>
+<script id="datos" type="application/json">
+{
+  "negocio": {
+    "nombre": "Creativa con Amor",
+    "emoji": "🎀",
+    "eslogan": "Papelería y detalles hechos con cariño, para regalar momentos únicos",
+    "descripcion": "Manualidades, papelería creativa, diseño de logotipos, estampados y lazos personalizados para tus proyectos y celebraciones.",
+    "ciudad": "Santa Marta",
+    "whatsapp": "573024186929",
+    "instagram": "creativa.conamor6",
+    "correo": "",
+    "colorPrimario": "#e07a9b",
+    "colorSecundario": "#f4c95d",
+    "colorTexto": "#4a3c39",
+    "colorFondo": "#fdf6f0"
+  },
+  "productos": [
+    {
+      "id": "p1",
+      "nombre": "Papelería Creativa",
+      "precio": "Desde $15.000",
+      "descripcion": "Tarjetas, invitaciones, recordatorios y detalles de papel diseñados a mano para cada ocasión especial.",
+      "imagen": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lndlj5x9wix88c",
+      "categoria": "Papelería"
+    },
+    {
+      "id": "p2",
+      "nombre": "Estampados",
+      "precio": "Desde $20.000",
+      "descripcion": "Estampados personalizados en camisetas, tazas y más, con el diseño que tú quieras.",
+      "imagen": "https://www.dpcservizi.it/wp-content/uploads/2022/03/dtf_pizza_5.png",
+      "categoria": "Estampados"
+    },
+    {
+      "id": "p3",
+      "nombre": "Lazos",
+      "precio": "Desde $5.000",
+      "descripcion": "Lazos y moños decorativos para regalos, cabello y detalles únicos.",
+      "imagen": "https://i.ytimg.com/vi/LA-GpNiweis/maxresdefault.jpg",
+      "categoria": "Lazos"
+    },
+    {
+      "id": "p4",
+      "nombre": "Laminado",
+      "precio": "Desde $3.000",
+      "descripcion": "Laminado y plastificado de documentos, fotos y trabajos para protegerlos por más tiempo.",
+      "imagen": "https://m.media-amazon.com/images/I/71sS+86GOKL._AC_.jpg",
+      "categoria": "Laminado"
+    },
+    {
+      "id": "p1785618845531310",
+      "nombre": "Stickers",
+      "precio": "4000",
+      "descripcion": "Logos Para tu negocios , productos  de tu preferencias personalizados",
+      "imagen": "https://i.pinimg.com/originals/b7/80/80/b78080100c36001a0106ccb5b7a6238b.jpg",
+      "categoria": "Stickers"
+    }
+  ]
+}
+</script>
+</body>
+</html>
